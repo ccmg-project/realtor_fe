@@ -1,12 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Building2, Lock,Mail } from "lucide-react"
+import { Building2, Lock, Mail } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { Button, Input } from "@/components/atoms"
 import { Card } from "@/components/molecules"
 import { paths } from "@/routes/paths"
-import { type LoginFormValues,loginSchema } from "@/schemas/auth.schema"
+import { type LoginFormValues, loginSchema } from "@/schemas/auth.schema"
 
 type LoginFormProps = {
   onSubmit: (data: LoginFormValues) => void
@@ -14,17 +14,17 @@ type LoginFormProps = {
   className?: string
 }
 
-export const LoginForm = ({onSubmit, isPending,className}: LoginFormProps) => {
-  const {t} = useTranslation("auth")
+export const LoginForm = ({ onSubmit, isPending, className }: LoginFormProps) => {
+  const { t } = useTranslation("auth")
 
   const {
     register,
     handleSubmit,
-    formState: {errors},
+    formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: {email: "", password: ""}
-  });
+    defaultValues: { email: "tenantadmin@realtor.ai", password: "B@ncutewa10304" },
+  })
 
   return (
     <Card
@@ -53,11 +53,7 @@ export const LoginForm = ({onSubmit, isPending,className}: LoginFormProps) => {
             autoComplete="email"
             prefix={<Mail size={16} />}
             disabled={isPending}
-            error={
-              errors.email?.message
-                ? t(errors.email.message)
-                : undefined
-            }
+            error={errors.email?.message ? t(errors.email.message) : undefined}
             {...register("email")}
           />
 
@@ -68,11 +64,7 @@ export const LoginForm = ({onSubmit, isPending,className}: LoginFormProps) => {
             autoComplete="current-password"
             prefix={<Lock size={16} />}
             disabled={isPending}
-            error={
-              errors.password?.message
-                ? t(errors.password.message)
-                : undefined
-            }
+            error={errors.password?.message ? t(errors.password.message) : undefined}
             {...register("password")}
           />
         </div>
@@ -91,5 +83,5 @@ export const LoginForm = ({onSubmit, isPending,className}: LoginFormProps) => {
         </Button>
       </form>
     </Card>
-  );
+  )
 }

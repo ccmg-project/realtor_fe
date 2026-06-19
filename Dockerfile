@@ -2,9 +2,7 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Khai báo các arguments (nếu bạn muốn truyền từ docker-compose lúc build)
-
-
+# (Đã xóa để Vite tự ưu tiên đọc từ file .env)
 COPY package*.json ./
 RUN npm install
 COPY . .
